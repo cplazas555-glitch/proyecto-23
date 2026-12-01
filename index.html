@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aplicación del Tiempo</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <!-- Encabezado de la aplicación -->
+        <header class="encabezado">
+
+            <p class="etiqueta">CLIMA EN TIEMPO REAL</p>
+
+            <h1>El clima de tu ciudad 🌤️</h1>
+
+            <p>Consulta las condiciones meteorológicas de cualquier ubicación.</p>
+
+        </header>
+
+
+        <!-- Formulario para buscar ciudades -->
+        <form id="formularioBusqueda" class="buscador">
+
+            <label for="ciudad">Buscar ubicación</label>
+
+            <div class="campo-busqueda">
+
+                <input
+                    type="text"
+                    id="ciudad"
+                    placeholder="Ej. Bogotá, Colombia"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" id="btnBuscar">
+                    Buscar
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- Mensajes de carga, éxito y error -->
+        <div
+            id="mensaje"
+            class="mensaje"
+            role="status"
+            aria-live="polite"
+        >
+            Escribe una ciudad para consultar el clima.
+        </div>
+
+
+        <!-- Información meteorológica -->
+        <main id="panelClima" class="clima-actual" hidden>
+
+
+            <!-- Condiciones actuales -->
+            <section>
+
+                <div class="titulo-clima">
+
+                    <div>
+
+                        <p class="etiqueta-azul">CONDICIONES ACTUALES</p>
+
+                        <h2 id="nombreCiudad">Ciudad</h2>
+
+                        <p id="fechaActual" class="fecha"></p>
+
+                    </div>
+
+                    <button type="button" id="btnActualizar">
+                        ↻ Actualizar
+                    </button>
+
+                </div>
+
+
+                <!-- Temperatura y condición -->
+                <div class="datos-principales">
+
+                    <span id="iconoActual" class="icono-clima">
+                        🌤️
+                    </span>
+
+                    <div>
+
+                        <p id="temperaturaActual" class="temperatura">
+                            -- °C
+                        </p>
+
+                        <p id="condicionActual" class="condicion">
+                            Condición meteorológica
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Datos adicionales -->
+                <div class="detalles">
+
+                    <article class="tarjeta-detalle">
+
+                        <p>💨 Velocidad del viento</p>
+
+                        <strong id="vientoActual">--</strong>
+
+                    </article>
+
+
+                    <article class="tarjeta-detalle">
+
+                        <p>🌧️ Probabilidad de lluvia</p>
+
+                        <strong id="lluviaActual">--</strong>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- Pronóstico de las 24 horas anteriores -->
+            <section class="seccion-horas">
+
+                <h2>🕒 Últimas 24 horas</h2>
+
+                <p class="descripcion-horas">
+                    Consulta cómo estuvo el clima durante el día anterior.
+                </p>
+
+                <div id="horasAnteriores" class="lista-horas">
+
+                </div>
+
+            </section>
+
+
+            <!-- Pronóstico de las próximas 24 horas -->
+            <section class="seccion-horas">
+
+                <h2>🌤️ Próximas 24 horas</h2>
+
+                <p class="descripcion-horas">
+                    Revisa cómo estará el clima durante las siguientes horas.
+                </p>
+
+                <div id="horasSiguientes" class="lista-horas">
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+
+        <!-- Pie de página -->
+        <footer>
+
+            <p>Datos meteorológicos proporcionados por Visual Crossing Weather API.</p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- Conectamos nuestro archivo JavaScript -->
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
